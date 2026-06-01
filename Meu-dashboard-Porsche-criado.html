@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PORSCHE BRASIL | Painel Executivo de Performance Comercial</title>
+<style>
+:root{
+  --bg:#0A0A0A; --card:#1A1C20; --card2:#0F1012; --accent:#D5001C; --text:#FFFFFF; --muted:#9ca3af; --border:#2a2d33;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Ubuntu,"Helvetica Neue",Arial,sans-serif;line-height:1.4;-webkit-font-smoothing:antialiased}
+*::-webkit-scrollbar{width:8px;height:8px}
+*::-webkit-scrollbar-track{background:#0A0A0A}
+*::-webkit-scrollbar-thumb{background:#333;border-radius:4px}
+*::-webkit-scrollbar-thumb:hover{background:#444}
+
+header{position:sticky;top:0;z-index:20;background:#000;border-bottom:3px solid var(--accent);padding:16px 24px;display:flex;align-items:center;justify-content:space-between;gap16px}
+.logo{font-weight:900;letter-spacing:.22em;font-size:26px}
+.header-subtitle{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+
+.container{max-width:1400px;margin:0 auto;padding:24px}
+
+.filters{background:var(--card);padding:16px;border-radius:14px;display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:22px;box-shadow:0 4px 16px rgba(0,0,0,.35)}
+.filter-group label{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:6px}
+.filter-group select{width:100%;background:var(--bg);border:1px solid var(--border);color:var(--text);padding:10px 12px;border-radius:10px;font-size:14px;outline:none;transition:.2s}
+.filter-group select:focus{border-color:var(--accent);box-shadow:0 0 0 2px rgba(213,0,28,.25)}
+
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:22px}
+.kpi-card{background:var(--card);padding:18px 20px;border-radius:14px;border-left:4px solid var(--accent);box-shadow:0 4px 16px rgba(0,0,0,.3);transition:.2s}
+.kpi-card:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.4)}
+.kpi-value{font-size:28px;font-weight:800;letter-spacing:-.02em}
+.kpi-label{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-top:4px}
+
+.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:20px}
+.card{background:var(--card);border-radius:14px;padding:20px;box-shadow:0 4px 16px rgba(0,0,0,.3)}
+.card-title{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#e5e7eb;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+
+/* Chart 1 & 3 vertical */
+.bar-chart-v{display:flex;align-items:flex-end;gap:16px;height:220px;padding-top:12px}
+.bar-v-wrapper{flex:1;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end}
+.bar-v{width:100%;max-width:64px;background:linear-gradient(180deg,var(--accent) 0%,#8a0012 100%);border-radius:8px 8px 0 0;position:relative;min-height:4px;transition:height .5s ease;box-shadow:0 -2px 12px rgba(213,0,28,.25)}
+.bar-v-value{position:absolute;top:-22px;left:50%;transform:translateX(-50%);font-size:12px;font-weight:700}
+.bar-v-label{margin-top:8px;font-size:11px;color:var(--muted);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:80px}
+
+/* Chart 2 horizontal */
+.bar-chart-h{display:flex;flex-direction:column;gap:14px}
+.bar-h-row{display:grid;grid-template-columns:44px 1fr 38px;align-items:center;gap:10px}
+.bar-h-label{font-size:12px;text-align:right;color:#d1d5db;font-weight:600}
+.bar-h-track{height:26px;background:var(--bg);border-radius:8px;overflow:hidden;border:1px solid var(--border)}
+.bar-h-fill{height:100%;background:linear-gradient(90deg,#9a0014,var(--accent));border-radius:6px;min-width:4px;transition:width .5s ease}
+.bar-h-value{font-size:12px;font-weight:700;text-align:right}
+
+/* Chart 4 donut */
+.donut-wrap{display:flex;align-items:center;gap:28px;flex-wrap:wrap}
+.donut{width:170px;height:170px;border-radius:50%;position:relative;flex-shrink:0;box-shadow:0 0 24px rgba(213,0,28,.18), inset 0 0 20px rgba(0,0,0,.5)}
+.donut::after{content:'';position:absolute;inset:24px;background:var(--card);border-radius:50%;box-shadow:inset 0 2px 8px rgba(0,0,0,.6)}
+.legend{flex:1;min-width:220px;display:flex;flex-direction:column;gap:9px}
+.legend-item{display:flex;align-items:center;gap:10px;font-size:13px}
+.legend-color{width:14px;height:14px;border-radius:4px;flex-shrink:0}
+.legend-label{flex:1;color:#d1d5db}
+.legend-value{font-weight:600;color:#fff}
+
+/* Chart 5 comparison */
+.comparison-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.state-group{background:var(--card2);border:1px solid var(--border);border-radius:12px;padding:12px}
+.state-header{font-weight:800;font-size:13px;margin-bottom:10px;display:flex;justify-content:space-between;border-bottom:1px solid var(--border);padding-bottom:6px;letter-spacing:.04em}
+.state-total{color:var(--accent)}
+.model-mini{margin-bottom:10px}
+.model-mini:last-child{margin-bottom:0}
+.model-mini-top{display:flex;justify-content:space-between;font-size:11px;color:#cbd5e1;margin-bottom:4px}
+.mini-bar-track{height:7px;background:var(--bg);border-radius:4px;overflow:hidden;border:1px solid #1f2229}
+.mini-bar-fill{height:100%;background:var(--accent);border-radius:3px;transition:width .4s}
+
+/* Table */
+.table-search{width:100%;max-width:340px;background:var(--bg);border:1px solid var(--border);color:var(--text);padding:10px 12px;border-radius:10px;margin-bottom:12px;font-size:14px;outline:none}
+.table-search:focus{border-color:var(--accent);box-shadow:0 0 0 2px rgba(213,0,28,.2)}
+.table-wrap{overflow:auto;border-radius:10px;border:1px solid var(--border);max-height:420px}
+table{width:100%;border-collapse:separate;border-spacing:0;font-size:13px;min-width:720px}
+thead th{position:sticky;top:0;background:#0d0e11;text-align:left;padding:12px 10px;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);border-bottom:1px solid var(--border);z-index:1}
+tbody td{padding:11px 10px;border-bottom:1px solid #1c1f24}
+tbody tr:hover{background:#22252b}
+.price{color:#6ee7b7;font-weight:700}
+.delivery{padding:4px 8px;border-radius:6px;font-size:11px;font-weight:600;display:inline-block;border:1px solid transparent;white-space:nowrap}
+.delivery.Delivered{background:rgba(16,185,129,.12);color:#6ee7b7;border-color:rgba(16,185,129,.25)}
+.delivery.In-Transit,.delivery.Shipped{background:rgba(59,130,246,.12);color:#93c5fd;border-color:rgba(59,130,246,.25)}
+.delivery.Pending,.delivery.Pending-Approval,.delivery.Pending-Review{background:rgba(245,158,11,.12);color:#fcd34d;border-color:rgba(245,158,11,.25)}
+.delivery.Cancelled{background:rgba(239,68,68,.12);color:#fca5a5;border-color:rgba(239,68,68,.25)}
+.delivery.Awaiting-Pickup,.delivery.Awaiting-Delivery{background:rgba(139,92,246,.12);color:#c4b5fd;border-color:rgba(139,92,246,.25)}
+
+.empty{opacity:.6;text-align:center;padding:40px}
+
+/* Responsive */
+@media (max-width:1100px){.comparison-grid{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:900px){.kpis{grid-template-columns:repeat(2,1fr)}.filters{grid-template-columns:repeat(2,1fr)}.comparison-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){header{padding:14px 16px}.logo{font-size:20px}.header-subtitle{display:none}.container{padding:16px}.kpis{grid-template-columns:1fr}.filters{grid-template-columns:1fr}.donut{width:140px;height:140px}.donut::after{inset:20px}.comparison-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">PORSCHE</div>
+  <div class="header-subtitle">Painel Executivo de Performance Comercial</div>
+</header>
+
+<div class="container">
+  <div class="filters">
+    <div class="filter-group">
+      <label>Modelo</label>
+      <select id="fModel"><option value="">Todos</option></select>
+    </div>
+    <div class="filter-group">
+      <label>Ano</label>
+      <select id="fYear"><option value="">Todos</option></select>
+    </div>
+    <div class="filter-group">
+      <label>Estado</label>
+      <select id="fState"><option value="">Todos</option></select>
+    </div>
+    <div class="filter-group">
+      <label>Status Entrega</label>
+      <select id="fDelivery"><option value="">Todos</option></select>
+    </div>
+  </div>
+
+  <div class="kpis">
+    <div class="kpi-card"><div class="kpi-value" id="kpiVendas">0</div><div class="kpi-label">Total Vendas</div></div>
+    <div class="kpi-card"><div class="kpi-value" id="kpiReceita">R$ 0</div><div class="kpi-label">Receita Total (R$)</div></div>
+    <div class="kpi-card"><div class="kpi-value" id="kpiTicket">R$ 0</div><div class="kpi-label">Ticket Médio</div></div>
+    <div class="kpi-card"><div class="kpi-value" id="kpiModelos">0</div><div class="kpi-label">Modelos Únicos</div></div>
+  </div>
+
+  <div class="charts">
+    <div class="card">
+      <div class="card-title">Top 5 Modelos Mais Vendidos</div>
+      <div id="chart1"></div>
+    </div>
+    <div class="card">
+      <div class="card-title">Top 5 Estados</div>
+      <div id="chart2"></div>
+    </div>
+    <div class="card">
+      <div class="card-title">Vendas por Ano</div>
+      <div id="chart3"></div>
+    </div>
+    <div class="card" style="grid-column:1/-1">
+      <div class="card-title">Comparação Vendas por Modelo e Estado (5 maiores)</div>
+      <div id="chart5"></div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:20px">
+    <div class="card-title">
+      <span>Detalhe das Vendas</span>
+      <span id="tableCount" style="font-size:12px;color:var(--muted);font-weight:500"></span>
+    </div>
+    <input id="search" class="table-search" placeholder="Buscar modelo, cidade, pagamento...">
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Modelo</th><th>Ano</th><th>UF</th><th>Cidade</th><th>Pagamento</th><th>Entrega</th><th>Preço</th></tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script>
+const salesData = [{"model":"911 Turbo S","year":2024,"state":"WA","city":"Seattle","payment":"Wire Transfer","delivery":"Delivered","price":235000},{"model":"Cayenne Coupe","year":2024,"state":"TX","city":"Austin","payment":"Financing","delivery":"In Transit","price":112750},{"model":"Macan S","year":2024,"state":"CO","city":"Denver","payment":"Cash","delivery":"Pending","price":68900},{"model":"Taycan 4S","year":2024,"state":"CA","city":"Los Angeles","payment":"Bank Transfer","delivery":"Delivered","price":121000},{"model":"Panamera 4","year":2024,"state":"FL","city":"Miami","payment":"Credit Card","delivery":"Cancelled","price":104500},{"model":"911 Carrera S","year":2024,"state":"NY","city":"New York","payment":"Lease","delivery":"Delivered","price":96300},{"model":"Cayenne E-Hybrid","year":2024,"state":"CA","city":"San Diego","payment":"Wire Transfer","delivery":"Pending Approval","price":89750},{"model":"718 Boxster","year":2024,"state":"IL","city":"Chicago","payment":"Debit Card","delivery":"Shipped","price":73500},{"model":"Macan GTS","year":2024,"state":"AZ","city":"Phoenix","payment":"Financing","delivery":"In Transit","price":95000},{"model":"718 Cayman S","year":2024,"state":"TX","city":"Dallas","payment":"Credit Card","delivery":"Delivered","price":86500},{"model":"Panamera Turbo S","year":2024,"state":"FL","city":"Orlando","payment":"Wire Transfer","delivery":"Delivered","price":192000},{"model":"Cayenne Turbo GT","year":2024,"state":"NV","city":"Las Vegas","payment":"Bank Transfer","delivery":"Delivered","price":198500},{"model":"911 GT3","year":2024,"state":"CA","city":"San Francisco","payment":"Cash","delivery":"Awaiting Pickup","price":185000},{"model":"Taycan Turbo S","year":2024,"state":"WA","city":"Bellevue","payment":"Financing","delivery":"Delivered","price":215000},{"model":"Macan","year":2024,"state":"GA","city":"Atlanta","payment":"Lease","delivery":"In Transit","price":62800},{"model":"718 Boxster GTS","year":2024,"state":"MA","city":"Boston","payment":"Credit Card","delivery":"Delivered","price":94500},{"model":"Cayenne S","year":2024,"state":"CO","city":"Aspen","payment":"Wire Transfer","delivery":"Shipped","price":99500},{"model":"Panamera 4S","year":2024,"state":"IL","city":"Chicago","payment":"Financing","delivery":"Pending","price":118000},{"model":"911 Carrera","year":2024,"state":"TX","city":"Houston","payment":"Bank Transfer","delivery":"Delivered","price":108500},{"model":"Taycan Cross Turismo","year":2024,"state":"OR","city":"Portland","payment":"Credit Card","delivery":"Delivered","price":112000},{"model":"Macan T","year":2025,"state":"CA","city":"Los Angeles","payment":"Lease","delivery":"Delivered","price":65800},{"model":"911 Turbo","year":2025,"state":"FL","city":"Miami","payment":"Wire Transfer","delivery":"In Transit","price":205000},{"model":"Cayenne","year":2025,"state":"NY","city":"New York","payment":"Financing","delivery":"Delivered","price":84500},{"model":"Taycan","year":2025,"state":"WA","city":"Seattle","payment":"Credit Card","delivery":"Pending Approval","price":92500},{"model":"Panamera","year":2025,"state":"TX","city":"Austin","payment":"Bank Transfer","delivery":"Delivered","price":98500},{"model":"718 Cayman GT4 RS","year":2025,"state":"AZ","city":"Scottsdale","payment":"Cash","delivery":"Delivered","price":165000},{"model":"911 Carrera GTS","year":2025,"state":"CA","city":"San Diego","payment":"Wire Transfer","delivery":"Shipped","price":152000},{"model":"Macan Electric","year":2025,"state":"CA","city":"San Francisco","payment":"Financing","delivery":"Awaiting Delivery","price":78500},{"model":"Cayenne Coupe","year":2025,"state":"IL","city":"Chicago","payment":"Lease","delivery":"Delivered","price":98500},{"model":"Taycan GTS","year":2025,"state":"FL","city":"Tampa","payment":"Credit Card","delivery":"In Transit","price":142000},{"model":"911 Targa 4S","year":2025,"state":"CO","city":"Denver","payment":"Bank Transfer","delivery":"Delivered","price":138500},{"model":"Panamera 4 E-Hybrid","year":2025,"state":"GA","city":"Atlanta","payment":"Wire Transfer","delivery":"Pending","price":115000},{"model":"718 Cayman","year":2025,"state":"NV","city":"Las Vegas","payment":"Financing","delivery":"Delivered","price":72500},{"model":"Macan S","year":2025,"state":"TX","city":"Dallas","payment":"Credit Card","delivery":"Delivered","price":71500},{"model":"Cayenne Turbo","year":2025,"state":"MA","city":"Boston","payment":"Cash","delivery":"Cancelled","price":145000},{"model":"911 Dakar","year":2025,"state":"CA","city":"Los Angeles","payment":"Wire Transfer","delivery":"Delivered","price":225000},{"model":"Taycan 4S","year":2025,"state":"NY","city":"Manhattan","payment":"Lease","delivery":"In Transit","price":124000},{"model":"Panamera Turbo","year":2025,"state":"WA","city":"Bellevue","payment":"Bank Transfer","delivery":"Delivered","price":172000},{"model":"718 Boxster","year":2025,"state":"FL","city":"Miami","payment":"Financing","delivery":"Shipped","price":76500},{"model":"Macan GTS","year":2025,"state":"IL","city":"Chicago","payment":"Credit Card","delivery":"Delivered","price":98500},{"model":"911 Carrera S","year":2026,"state":"TX","city":"Houston","payment":"Wire Transfer","delivery":"Delivered","price":128000},{"model":"Cayenne E-Hybrid","year":2026,"state":"CA","city":"San Jose","payment":"Financing","delivery":"Pending Review","price":92500},{"model":"Taycan Turbo","year":2026,"state":"FL","city":"Orlando","payment":"Bank Transfer","delivery":"Delivered","price":178000},{"model":"Panamera 4","year":2026,"state":"AZ","city":"Phoenix","payment":"Credit Card","delivery":"In Transit","price":108000},{"model":"718 Cayman S","year":2026,"state":"CO","city":"Boulder","payment":"Lease","delivery":"Delivered","price":89500},{"model":"Macan","year":2026,"state":"GA","city":"Savannah","payment":"Cash","delivery":"Awaiting Pickup","price":64500},{"model":"911 Turbo S","year":2026,"state":"NV","city":"Reno","payment":"Wire Transfer","delivery":"Delivered","price":245000},{"model":"Cayenne Coupe","year":2026,"state":"WA","city":"Seattle","payment":"Financing","delivery":"Shipped","price":118500},{"model":"Taycan 4S","year":2026,"state":"NY","city":"Brooklyn","payment":"Credit Card","delivery":"Delivered","price":127500},{"model":"Panamera 4S","year":2026,"state":"IL","city":"Naperville","payment":"Bank Transfer","delivery":"Pending","price":122000},{"model":"911 Carrera","year":2026,"state":"CA","city":"Los Angeles","payment":"Lease","delivery":"Delivered","price":115000},{"model":"Macan Electric","year":2026,"state":"TX","city":"Austin","payment":"Wire Transfer","delivery":"In Transit","price":81500},{"model":"718 Boxster GTS","year":2026,"state":"FL","city":"Miami Beach","payment":"Financing","delivery":"Delivered","price":98500},{"model":"Cayenne S","year":2026,"state":"MA","city":"Cambridge","payment":"Credit Card","delivery":"Delivered","price":102500},{"model":"Taycan Cross Turismo","year":2026,"state":"OR","city":"Portland","payment":"Cash","delivery":"Awaiting Delivery","price":118000},{"model":"911 GT3","year":2026,"state":"CA","city":"Irvine","payment":"Wire Transfer","delivery":"Delivered","price":195000},{"model":"Panamera Turbo S","year":2026,"state":"NV","city":"Las Vegas","payment":"Bank Transfer","delivery":"Pending Approval","price":202000},{"model":"Macan T","year":2026,"state":"WA","city":"Tacoma","payment":"Financing","delivery":"Delivered","price":68500},{"model":"718 Cayman","year":2026,"state":"CO","city":"Denver","payment":"Credit Card","delivery":"Shipped","price":74500},{"model":"Cayenne Turbo GT","year":2027,"state":"FL","city":"Naples","payment":"Wire Transfer","delivery":"Delivered","price":208500},{"model":"911 Carrera GTS","year":2027,"state":"TX","city":"Dallas","payment":"Bank Transfer","delivery":"In Transit","price":158000},{"model":"Taycan GTS","year":2027,"state":"CA","city":"San Francisco","payment":"Lease","delivery":"Delivered","price":148000},{"model":"Panamera 4 E-Hybrid","year":2027,"state":"NY","city":"New York","payment":"Financing","delivery":"Pending","price":119500},{"model":"Macan S","year":2027,"state":"IL","city":"Chicago","payment":"Credit Card","delivery":"Delivered","price":73500},{"model":"718 Boxster","year":2027,"state":"AZ","city":"Tucson","payment":"Cash","delivery":"Delivered","price":78500},{"model":"Cayenne","year":2027,"state":"GA","city":"Atlanta","payment":"Wire Transfer","delivery":"Shipped","price":87500},{"model":"911 Turbo","year":2027,"state":"WA","city":"Seattle","payment":"Bank Transfer","delivery":"Delivered","price":215000},{"model":"Taycan Turbo S","year":2027,"state":"CA","city":"Beverly Hills","payment":"Financing","delivery":"Awaiting Pickup","price":225000},{"model":"Macan GTS","year":2027,"state":"CO","city":"Aspen","payment":"Credit Card","delivery":"Delivered","price":102000},{"model":"Panamera","year":2027,"state":"FL","city":"Miami","payment":"Lease","delivery":"In Transit","price":101500},{"model":"718 Cayman GT4 RS","year":2027,"state":"NV","city":"Las Vegas","payment":"Wire Transfer","delivery":"Delivered","price":172000},{"model":"911 Targa 4S","year":2027,"state":"TX","city":"Austin","payment":"Cash","delivery":"Pending Review","price":142500},{"model":"Cayenne Coupe","year":2027,"state":"MA","city":"Boston","payment":"Financing","delivery":"Delivered","price":121000},{"model":"Taycan 4S","year":2027,"state":"IL","city":"Evanston","payment":"Credit Card","delivery":"Delivered","price":131000},{"model":"Macan Electric","year":2027,"state":"CA","city":"Palo Alto","payment":"Bank Transfer","delivery":"Delivered","price":83500}];
+
+const $ = id => document.getElementById(id);
+const fmtBRL = v => new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0}).format(v);
+const fmtInt = v => new Intl.NumberFormat('pt-BR').format(v);
+let currentFiltered = [];
+
+function populateFilters(){
+  const models = [...new Set(salesData.map(d=>d.model))].sort();
+  const years = [...new Set(salesData.map(d=>d.year))].sort();
+  const states = [...new Set(salesData.map(d=>d.state))].sort();
+  const deliveries = [...new Set(salesData.map(d=>d.delivery))].sort();
+  models.forEach(m=> $('fModel').innerHTML += `<option value="${m}">${m}</option>`);
+  years.forEach(y=> $('fYear').innerHTML += `<option value="${y}">${y}</option>`);
+  states.forEach(s=> $('fState').innerHTML += `<option value="${s}">${s}</option>`);
+  deliveries.forEach(d=> $('fDelivery').innerHTML += `<option value="${d}">${d}</option>`);
+}
+
+function getFiltered(){
+  const mf=$('fModel').value, yf=$('fYear').value, sf=$('fState').value, df=$('fDelivery').value;
+  return salesData.filter(d => (!mf||d.model===mf) && (!yf||d.year===+yf) && (!sf||d.state===sf) && (!df||d.delivery===df));
+}
+
+function updateAll(){
+  currentFiltered = getFiltered();
+  updateKPIs(currentFiltered);
+  renderTopModels(currentFiltered);
+  renderTopStates(currentFiltered);
+  renderSalesByYear(currentFiltered);
+  renderComparison(currentFiltered);
+  renderTable(currentFiltered);
+}
+
+function updateKPIs(data){
+  const total = data.length;
+  const receita = data.reduce((s,d)=>s+d.price,0);
+  const ticket = total ? receita/total : 0;
+  const modelos = new Set(data.map(d=>d.model)).size;
+  $('kpiVendas').textContent = fmtInt(total);
+  $('kpiReceita').textContent = fmtBRL(receita);
+  $('kpiTicket').textContent = fmtBRL(ticket);
+  $('kpiModelos').textContent = fmtInt(modelos);
+}
+
+function renderTopModels(data){
+  const map={}; data.forEach(d=>map[d.model]=(map[d.model]||0)+1);
+  const top = Object.entries(map).sort((a,b)=>b[1]-a[1]).slice(0,5);
+  const max = Math.max(...top.map(t=>t[1]),1);
+  $('chart1').innerHTML = top.length ? `<div class="bar-chart-v">${
+    top.map(([m,c])=>`<div class="bar-v-wrapper"><div class="bar-v" style="height:${(c/max*100)}%"><span class="bar-v-value">${c}</span></div><div class="bar-v-label" title="${m}">${m}</div></div>`).join('')
+  }</div>` : `<div class="empty">Sem dados</div>`;
+}
+
+function renderTopStates(data){
+  const map={}; data.forEach(d=>map[d.state]=(map[d.state]||0)+1);
+  const top = Object.entries(map).sort((a,b)=>b[1]-a[1]).slice(0,5);
+  const max = Math.max(...top.map(t=>t[1]),1);
+  $('chart2').innerHTML = top.length ? `<div class="bar-chart-h">${
+    top.map(([s,c])=>`<div class="bar-h-row"><div class="bar-h-label">${s}</div><div class="bar-h-track"><div class="bar-h-fill" style="width:${c/max*100}%"></div></div><div class="bar-h-value">${c}</div></div>`).join('')
+  }</div>` : `<div class="empty">Sem dados</div>`;
+}
+
+function renderSalesByYear(data){
+  const years=[2024,2025,2026,2027];
+  const counts = years.map(y=>data.filter(d=>d.year===y).length);
+  const max = Math.max(...counts,1);
+  $('chart3').innerHTML = `<div class="bar-chart-v">${
+    years.map((y,i)=>`<div class="bar-v-wrapper"><div class="bar-v" style="height:${(counts[i]/max*100)||2}%"><span class="bar-v-value">${counts[i]}</span></div><div class="bar-v-label">${y}</div></div>`).join('')
+  }</div>`;
+}
+
+function renderPayments(data){
+  const map={}; data.forEach(d=>map[d.payment]=(map[d.payment]||0)+1);
+  const entries = Object.entries(map).sort((a,b)=>b[1]-a[1]);
+  const total = entries.reduce((s,[,c])=>s+c,0);
+  const donut = $('donut'), legend=$('legend');
+  if(!total){ donut.style.background='#222'; legend.innerHTML='<span style="opacity:.6">Sem dados</span>'; return; }
+  const colors=['#D5001C','#ff2a44','#9a0014','#ff5c70','#7a0010','#ff8a9a','#54000c','#b01324'];
+  let acc=0; const parts = entries.map(([p,c],i)=>{const s=acc; acc+=c/total*100; return `${colors[i%colors.length]} ${s}% ${acc}%`}).join(',');
+  donut.style.background=`conic-gradient(${parts})`;
+  legend.innerHTML = entries.map(([p,c],i)=>`<div class="legend-item"><span class="legend-color" style="background:${colors[i%colors.length]}"></span><span class="legend-label">${p}</span><span class="legend-value">${c} (${Math.round(c/total*100)}%)</span></div>`).join('');
+}
+
+function renderComparison(data){
+  const stateCounts={}; data.forEach(d=>stateCounts[d.state]=(stateCounts[d.state]||0)+1);
+  const topStates = Object.entries(stateCounts).sort((a,b)=>b[1]-a[1]).slice(0,5).map(e=>e[0]);
+  if(!topStates.length){ $('chart5').innerHTML='<div class="empty">Sem dados</div>'; return; }
+  const html = topStates.map(st=>{
+    const sd = data.filter(d=>d.state===st);
+    const mc={}; sd.forEach(d=>mc[d.model]=(mc[d.model]||0)+1);
+    const topM = Object.entries(mc).sort((a,b)=>b[1]-a[1]).slice(0,5);
+    const max = Math.max(...topM.map(m=>m[1]),1);
+    return `<div class="state-group"><div class="state-header"><span>${st}</span><span class="state-total">${sd.length}</span></div>${
+      topM.map(([m,c])=>`<div class="model-mini"><div class="model-mini-top"><span>${m}</span><span>${c}</span></div><div class="mini-bar-track"><div class="mini-bar-fill" style="width:${c/max*100}%"></div></div></div>`).join('')
+    }</div>`;
+  }).join('');
+  $('chart5').innerHTML = `<div class="comparison-grid">${html}</div>`;
+}
+
+function renderTable(data){
+  const q = $('search').value.toLowerCase().trim();
+  let filtered = data;
+  if(q){ filtered = data.filter(d=> Object.values(d).some(v=> String(v).toLowerCase().includes(q))); }
+  $('tableCount').textContent = `${fmtInt(filtered.length)} registros`;
+  $('tbody').innerHTML = filtered.map(d=>{
+    const cls = d.delivery.replace(/\s+/g,'-');
+    return `<tr><td>${d.model}</td><td>${d.year}</td><td>${d.state}</td><td>${d.city}</td><td>${d.payment}</td><td><span class="delivery ${cls}">${d.delivery}</span></td><td class="price">${fmtBRL(d.price)}</td></tr>`;
+  }).join('');
+}
+
+function init(){
+  populateFilters();
+  ['fModel','fYear','fState','fDelivery'].forEach(id=>$(id).addEventListener('change',updateAll));
+  $('search').addEventListener('input',()=>renderTable(currentFiltered));
+  updateAll();
+}
+init();
+</script>
+<script>(function(){document.addEventListener("click",function(e){var a=e.target.closest("[data-product-id]");if(!a)return;e.preventDefault();var pid=a.getAttribute("data-product-id");if(pid)parent.postMessage({type:"ecto-artifact-link-click",productId:pid},"*")})})();</script>
+</body>
+</html>
